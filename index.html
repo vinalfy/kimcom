@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kimcom</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --earth-100: #FDF6EE;
+    --earth-200: #F5E6CF;
+    --earth-300: #E8C99A;
+    --earth-400: #C8834A;
+    --earth-500: #A65C2E;
+    --earth-600: #7A3F1E;
+    --earth-dark: #2C1A0E;
+    --seaweed: #2D5016;
+    --seaweed-light: #4A7A24;
+    --seaweed-pale: #EBF2E0;
+    --sesame: #D4A847;
+    --sesame-light: #F5E4A8;
+    --cream: #FAFAF7;
+    --charcoal: #1A1A1A;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* NAVBAR */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(250,250,247,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,131,74,0.15);
+    transition: all 0.3s ease;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--earth-500);
+    font-style: italic;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500;
+    color: #666; text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -2px; left: 0;
+    width: 0; height: 1.5px;
+    background: var(--earth-400);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--earth-500); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-hamburger { display: none; cursor: pointer; flex-direction: column; gap: 4px; }
+  .nav-hamburger span { width: 22px; height: 2px; background: var(--earth-500); transition: 0.3s; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    background: var(--earth-dark);
+    position: relative;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 6rem 2rem 4rem;
+    text-align: center;
+  }
+  .hero-texture {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(200,131,74,0.08) 0%, transparent 60%),
+      radial-gradient(circle at 80% 20%, rgba(166,92,46,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 60% 80%, rgba(122,63,30,0.1) 0%, transparent 40%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(
+      45deg, #C8834A 0, #C8834A 1px, transparent 0, transparent 50%
+    );
+    background-size: 20px 20px;
+  }
+  .hero-badge {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    border: 1px solid rgba(200,131,74,0.4);
+    color: var(--earth-300);
+    font-size: 0.75rem; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 5rem);
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-title span { color: var(--earth-300); font-style: italic; }
+  .hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: var(--earth-200);
+    font-family: 'Noto Serif JP', serif;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+    animation: fadeUp 0.8s 0.25s ease both;
+  }
+  .hero-desc {
+    max-width: 560px;
+    color: rgba(255,255,255,0.55);
+    font-size: 0.95rem; line-height: 1.7;
+    margin: 1rem auto 2.5rem;
+    animation: fadeUp 0.8s 0.35s ease both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.85rem 2rem;
+    background: var(--earth-400);
+    color: #fff;
+    border: none; border-radius: 4px;
+    font-size: 0.9rem; font-weight: 600;
+    letter-spacing: 0.04em; cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+  .btn-primary:hover {
+    background: var(--earth-500);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(200,131,74,0.35);
+  }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 4px;
+    font-size: 0.9rem; cursor: pointer;
+    transition: all 0.2s ease;
+    animation: fadeUp 0.8s 0.5s ease both;
+    margin-left: 0.75rem;
+  }
+  .btn-ghost:hover {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+  }
+  .hero-divider {
+    width: 60px; height: 2px;
+    background: var(--earth-400);
+    margin: 2rem auto;
+    animation: fadeUp 0.8s 0.55s ease both;
+  }
+
+  /* team */
+  .team-section {
+    margin-top: 1.5rem;
+    animation: fadeUp 0.8s 0.65s ease both;
+  }
+  .team-label {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.75rem; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .team-grid {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    justify-content: center; max-width: 600px; margin: 0 auto;
+  }
+  .team-chip {
+    padding: 0.3rem 0.85rem;
+    background: rgba(200,131,74,0.12);
+    border: 1px solid rgba(200,131,74,0.25);
+    color: var(--earth-200);
+    border-radius: 100px;
+    font-size: 0.8rem; font-weight: 500;
+    transition: all 0.2s;
+  }
+  .team-chip:hover {
+    background: rgba(200,131,74,0.25);
+    border-color: rgba(200,131,74,0.5);
+    transform: translateY(-1px);
+  }
+  .scroll-indicator {
+    position: absolute; bottom: 2rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    color: rgba(255,255,255,0.3); font-size: 0.7rem; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .scroll-arrow {
+    width: 20px; height: 20px;
+    border-right: 1.5px solid rgba(255,255,255,0.3);
+    border-bottom: 1.5px solid rgba(255,255,255,0.3);
+    transform: rotate(45deg);
+  }
+
+  /* sec common */
+  section { padding: 6rem 2rem; }
+  .section-inner { max-width: 1080px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.15em;
+    text-transform: uppercase; font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.2; margin-bottom: 1.5rem;
+  }
+  .section-body {
+    font-size: 0.97rem; line-height: 1.8;
+    color: #555; max-width: 640px;
+  }
+
+  /* oncom */
+  #oncom { background: var(--earth-100); }
+  #oncom .section-eyebrow { color: var(--earth-500); }
+  #oncom .section-title { color: var(--earth-dark); }
+  .oncom-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start; margin-top: 3.5rem;
+  }
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 2px; background: var(--earth-300);
+  }
+  .timeline-item {
+    position: relative; margin-bottom: 2rem;
+    opacity: 0; transform: translateX(-20px);
+    transition: all 0.6s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+  .timeline-dot {
+    position: absolute; left: -2.4rem; top: 0.2rem;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--earth-400);
+    border: 2px solid var(--earth-100);
+    box-shadow: 0 0 0 2px var(--earth-400);
+  }
+  .timeline-year {
+    font-size: 0.72rem; letter-spacing: 0.1em;
+    color: var(--earth-500); font-weight: 600;
+    text-transform: uppercase; margin-bottom: 0.25rem;
+  }
+  .timeline-text {
+    font-size: 0.92rem; line-height: 1.7; color: var(--earth-600);
+  }
+  .cards-stack { display: flex; flex-direction: column; gap: 1rem; }
+  .info-card {
+    background: #fff;
+    border: 1px solid var(--earth-200);
+    border-radius: 12px;
+    padding: 1.5rem;
+    opacity: 0; transform: translateY(20px);
+    transition: all 0.6s ease;
+    cursor: default;
+  }
+  .info-card.visible { opacity: 1; transform: translateY(0); }
+  .info-card:hover {
+    border-color: var(--earth-300);
+    box-shadow: 0 8px 32px rgba(200,131,74,0.1);
+    transform: translateY(-3px);
+  }
+  .info-card-icon {
+    width: 40px; height: 40px;
+    background: var(--earth-200);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+  }
+  .info-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; color: var(--earth-dark);
+    margin-bottom: 0.5rem;
+  }
+  .info-card-text {
+    font-size: 0.875rem; line-height: 1.7; color: #777;
+  }
+  .ferment-badge {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.2rem 0.7rem;
+    background: var(--earth-200);
+    color: var(--earth-600);
+    border-radius: 4px;
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.06em;
+    font-style: italic;
+  }
+
+  /* transisi */
+  #transisi {
+    background: var(--charcoal);
+    color: #fff;
+    overflow: hidden;
+    position: relative;
+  }
+  #transisi .section-eyebrow { color: var(--earth-300); }
+  #transisi .section-title { color: #fff; }
+  .challenge-vs {
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    gap: 2rem; align-items: center; margin-top: 3rem;
+  }
+  .challenge-side {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 2rem;
+    opacity: 0; transform: translateY(30px);
+    transition: all 0.7s ease;
+  }
+  .challenge-side.visible { opacity: 1; transform: translateY(0); }
+  .challenge-side.left { border-top: 3px solid var(--earth-400); }
+  .challenge-side.right { border-top: 3px solid var(--sesame); }
+  .challenge-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .challenge-label {
+    font-size: 0.7rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: rgba(255,255,255,0.4);
+    margin-bottom: 0.5rem;
+  }
+  .challenge-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: #fff; margin-bottom: 1rem;
+  }
+  .challenge-list { list-style: none; }
+  .challenge-list li {
+    font-size: 0.875rem; color: rgba(255,255,255,0.65);
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex; gap: 0.5rem; align-items: flex-start;
+    line-height: 1.5;
+  }
+  .challenge-list li::before {
+    content: '·'; color: var(--earth-400);
+    font-size: 1.2rem; line-height: 1.3;
+  }
+  .vs-circle {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: rgba(200,131,74,0.15);
+    border: 2px solid rgba(200,131,74,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--earth-300);
+    font-style: italic; flex-shrink: 0;
+  }
+  .solution-banner {
+    margin-top: 3rem;
+    padding: 2rem 2.5rem;
+    background: linear-gradient(135deg, rgba(200,131,74,0.15) 0%, rgba(212,168,71,0.1) 100%);
+    border: 1px solid rgba(200,131,74,0.25);
+    border-radius: 12px;
+    display: flex; align-items: center; gap: 2rem;
+    opacity: 0; transform: translateY(20px); transition: all 0.7s 0.3s ease;
+  }
+  .solution-banner.visible { opacity: 1; transform: translateY(0); }
+  .solution-icon { font-size: 3rem; flex-shrink: 0; }
+  .solution-text { font-size: 1.05rem; line-height: 1.7; color: rgba(255,255,255,0.8); }
+  .solution-text strong { color: var(--earth-300); font-family: 'Playfair Display', serif; font-size: 1.15rem; }
+
+  /* inovasion */
+  #inovasi { background: var(--seaweed-pale); }
+  #inovasi .section-eyebrow { color: var(--seaweed); }
+  #inovasi .section-title { color: var(--seaweed); }
+  #inovasi .section-body { color: #4a6030; }
+  .kimbap-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start; margin-top: 3.5rem;
+  }
+  .anatomy-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 40px rgba(45,80,22,0.08);
+    opacity: 0; transform: translateY(30px); transition: all 0.7s ease;
+  }
+  .anatomy-card.visible { opacity: 1; transform: translateY(0); }
+  .anatomy-header {
+    background: var(--seaweed);
+    padding: 1.25rem 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .anatomy-header h3 {
+    font-family: 'Playfair Display', serif;
+    color: #fff; font-size: 1.1rem;
+  }
+  .anatomy-header span { font-size: 1.3rem; }
+  .anatomy-steps { padding: 1.5rem; }
+  .step {
+    display: flex; gap: 1rem; margin-bottom: 1.25rem;
+    align-items: flex-start;
+    cursor: default;
+    padding: 0.75rem;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+  .step:last-child { margin-bottom: 0; }
+  .step:hover { background: var(--seaweed-pale); }
+  .step-num {
+    width: 28px; height: 28px; flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--seaweed);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 600;
+  }
+  .step-content h4 {
+    font-weight: 600; font-size: 0.9rem;
+    color: var(--seaweed); margin-bottom: 0.2rem;
+  }
+  .step-content p { font-size: 0.82rem; line-height: 1.6; color: #666; }
+  .ingredient-tag {
+    display: inline-block;
+    margin: 2px;
+    padding: 0.15rem 0.55rem;
+    background: var(--seaweed-pale);
+    color: var(--seaweed);
+    border-radius: 4px;
+    font-size: 0.72rem; font-weight: 600;
+  }
+
+  .benefits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .benefit-card {
+    background: #fff;
+    border: 1.5px solid rgba(45,80,22,0.12);
+    border-radius: 12px;
+    padding: 1.25rem;
+    opacity: 0; transform: translateY(20px); transition: all 0.6s ease;
+  }
+  .benefit-card.visible { opacity: 1; transform: translateY(0); }
+  .benefit-card:hover {
+    border-color: var(--seaweed-light);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(45,80,22,0.1);
+  }
+  .benefit-icon {
+    font-size: 1.6rem; margin-bottom: 0.6rem;
+    display: block;
+  }
+  .benefit-title {
+    font-weight: 600; font-size: 0.9rem;
+    color: var(--seaweed); margin-bottom: 0.3rem;
+  }
+  .benefit-text { font-size: 0.8rem; line-height: 1.6; color: #6a8050; }
+  .target-card {
+    grid-column: 1 / -1;
+    background: var(--seaweed);
+    border-radius: 12px;
+    padding: 1.5rem;
+    color: #fff;
+    opacity: 0; transform: translateY(20px); transition: all 0.6s 0.2s ease;
+  }
+  .target-card.visible { opacity: 1; transform: translateY(0); }
+  .target-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; margin-bottom: 0.5rem;
+    color: #c8e6a0;
+  }
+  .target-card p { font-size: 0.875rem; line-height: 1.7; opacity: 0.85; }
+
+  /* kimcom */
+  .kimbap-visual {
+    display: flex; justify-content: center; align-items: center;
+    padding: 2rem 0;
+    opacity: 0; transform: scale(0.95); transition: all 0.8s ease;
+  }
+  .kimbap-visual.visible { opacity: 1; transform: scale(1); }
+  .kimbap-diagram {
+    position: relative; width: 280px; height: 280px;
+  }
+  .kimbap-cross {
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    border: 6px solid #1a3010;
+    box-shadow: 0 16px 48px rgba(45,80,22,0.2);
+  }
+  .kimbap-layer {
+    position: absolute;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 600;
+    text-align: center; line-height: 1.3;
+  }
+  .layer-seaweed {
+    inset: 0;
+    background: #1a3010;
+    color: rgba(255,255,255,0.3);
+  }
+  .layer-rice {
+    inset: 14px;
+    background: #f8f3ea;
+    color: #9a8060;
+  }
+  .layer-filling {
+    inset: 72px;
+    background: #c47a3a;
+    color: rgba(255,255,255,0.9);
+    font-size: 0.65rem;
+  }
+  .kimbap-label-outer {
+    position: absolute; top: 50%; right: -90px;
+    transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .klabel {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.72rem; color: var(--seaweed);
+    font-weight: 600;
+  }
+  .klabel::before {
+    content: ''; display: block;
+    width: 20px; height: 1px;
+    background: var(--seaweed-light);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--earth-dark);
+    padding: 5rem 2rem 3rem;
+    text-align: center;
+  }
+  .footer-inner { max-width: 720px; margin: 0 auto; }
+  .footer-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    line-height: 1.4; color: #fff;
+    margin-bottom: 2rem;
+    opacity: 0; transform: translateY(20px); transition: all 0.7s ease;
+  }
+  .footer-quote.visible { opacity: 1; transform: translateY(0); }
+  .footer-quote em { color: var(--earth-300); }
+  .footer-divider {
+    width: 40px; height: 2px;
+    background: var(--earth-400);
+    margin: 0 auto 2rem;
+  }
+  .footer-class {
+    color: rgba(255,255,255,0.45);
+    font-size: 0.82rem; letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+  }
+  .footer-names {
+    color: rgba(255,255,255,0.25);
+    font-size: 0.75rem;
+    line-height: 1.8;
+  }
+  .footer-copy {
+    margin-top: 3rem;
+    color: rgba(255,255,255,0.2);
+    font-size: 0.72rem; letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .hero-deco {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(200,131,74,0.1);
+    animation: spin-slow 30s linear infinite;
+  }
+  .hero-deco-1 { width: 500px; height: 500px; top: -100px; right: -100px; }
+  .hero-deco-2 { width: 300px; height: 300px; bottom: -50px; left: -80px; border-color: rgba(200,131,74,0.06); }
+  .hero-deco-2 { animation-direction: reverse; animation-duration: 45s; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: fixed; top: 56px; left: 0; right: 0;
+      background: rgba(250,250,247,0.97);
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(200,131,74,0.15);
+      z-index: 99;
+    }
+    .oncom-layout, .kimbap-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .challenge-vs { grid-template-columns: 1fr; }
+    .vs-circle { display: none; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .kimbap-label-outer { display: none; }
+    section { padding: 4rem 1.25rem; }
+    .btn-ghost { margin-left: 0; margin-top: 0.5rem; }
+    .hero-cta { display: flex; flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <span class="nav-logo">Kimbap Oncom</span>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#oncom">Asal-Usul</a></li>
+    <li><a href="#transisi">Tantangan</a></li>
+    <li><a href="#inovasi">Inovasi</a></li>
+  </ul>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-texture"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-deco hero-deco-1"></div>
+  <div class="hero-deco hero-deco-2"></div>
+
+  <div style="position:relative; z-index:2; width:100%;">
+    <span class="hero-badge">✦ Inovasi Kuliner Lokal &nbsp;·&nbsp; 2026</span>
+
+    <div class="hero-title">
+      Dari <span>Oncom</span><br>ke Kimcom
+    </div>
+    <div class="hero-subtitle">Kimbap Oncom</div>
+    <p class="hero-desc">
+      Eksplorasi asal-usul oncom Sunda.
+    </p>
+
+    <div class="hero-cta" style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.5rem;">
+      <a href="#oncom" class="btn-primary">
+        Mulai Adventurenya!
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </a>
+      <button class="btn-ghost" onclick="document.getElementById('teamModal').style.display='flex'">
+        👥 Lihat Anggota
+      </button>
+    </div>
+
+    <div class="hero-divider"></div>
+
+    <div class="team-section">
+      <p class="team-label">Kelompok Kami — 12 Anggota</p>
+      <div class="team-grid">
+        <span class="team-chip">Cynthia</span>
+        <span class="team-chip">Mey</span>
+        <span class="team-chip">Raafa</span>
+        <span class="team-chip">Nawfal</span>
+        <span class="team-chip">Shiva</span>
+        <span class="team-chip">Silky</span>
+        <span class="team-chip">Farhan</span>
+        <span class="team-chip">Adriel</span>
+        <span class="team-chip">Velizqia</span>
+        <span class="team-chip">Bening</span>
+        <span class="team-chip">Balqis</span>
+        <span class="team-chip">Vino</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- MODAL TEAM -->
+<div id="teamModal" style="display:none; position:fixed; inset:0; z-index:200; background:rgba(0,0,0,0.7); align-items:center; justify-content:center; padding:1rem;">
+  <div style="background:#fff; border-radius:16px; padding:2rem; max-width:480px; width:100%; position:relative;">
+    <button onclick="document.getElementById('teamModal').style.display='none'"
+      style="position:absolute; top:1rem; right:1rem; background:none; border:none; cursor:pointer; font-size:1.2rem; color:#999;">✕</button>
+    <p style="font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--earth-dark); margin-bottom:0.25rem;">Anggota Kelompok</p>
+    <p style="font-size:0.8rem; color:#999; margin-bottom:1.5rem;">Para Spesialis Oncom</p>
+    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:0.75rem;">
+      <script>
+        const members = [
+          { name: 'Cynthia',  photo: 'cynthia.jpg' },
+          { name: 'Mey',      photo: 'wife.jpg' },
+          { name: 'Raafa',    photo: 'raafa.jpg' },
+          { name: 'Nawfal',   photo: 'wife.jpg' },
+          { name: 'Shiva',    photo: 'wife.jpg' },
+          { name: 'Silky',    photo: 'wife.jpg' },
+          { name: 'Farhan',   photo: 'wife.jpg' },
+          { name: 'Adriel',   photo: 'wife.jpg' },
+          { name: 'Velizqia', photo: 'wife.jpg' },
+          { name: 'Bening',   photo: 'wife.jpg' },
+          { name: 'Balqis',   photo: 'wife.jpg' },
+          { name: 'Vino',     photo: 'vino.jpg' },
+          { name: 'Zaro',     photo: 'zaro.jpg' },
+        ];
+        const colors = ['#C8834A','#7A3F1E','#D4A847','#2D5016','#4A7A24','#A65C2E'];
+
+        const silhouette = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44">
+            <circle cx="22" cy="16" r="8" fill="rgba(255,255,255,0.7)"/>
+            <ellipse cx="22" cy="36" rx="13" ry="9" fill="rgba(255,255,255,0.7)"/>
+          </svg>
+        `;
+
+        document.write(members.map((m, i) => `
+          <div style="text-align:center; padding:1rem 0.5rem; border:1px solid #f0e8df; border-radius:10px;">
+            <div style="
+              width:44px; height:44px; border-radius:50%;
+              margin:0 auto 0.5rem;
+              overflow:hidden;
+              background:${colors[i % 6]};
+              display:flex; align-items:center; justify-content:center;
+              position:relative;
+            ">
+              <div class="avatar-fallback-${i}" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center;">
+                ${silhouette}
+              </div>
+              <img
+                src="${m.photo}"
+                alt="${m.name}"
+                style="width:100%; height:100%; object-fit:cover; display:block; position:absolute; inset:0; z-index:1;"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <p style="font-size:0.82rem; font-weight:500; color:var(--earth-dark)">${m.name}</p>
+          </div>
+        `).join(''));
+      </script>
+    </div>
+  </div>
+</div>
+
+<!-- asal oncom -->
+<section id="oncom">
+  <div class="section-inner">
+    <p class="section-eyebrow">Section 01 — Sejarah & Tradisi</p>
+    <h2 class="section-title">Asal-Usul Oncom:<br>Warisan Priangan Sejak Abad ke-19</h2>
+    <p class="section-body">
+      Oncom adalah produk fermentasi tradisional Sunda yang lahir dari kearifan lokal masyarakat Jawa Barat.
+      Jauh sebelum tren "zero waste" menjadi gerakan global, nenek moyang kita sudah mempraktikkannya
+      melalui olahan bahan sisa yang kaya gizi ini.
+    </p>
+
+    <div class="oncom-layout">
+      <!-- Timeline -->
+      <div>
+        <p style="font-size:0.8rem; font-weight:600; letter-spacing:0.08em; color:var(--earth-400); text-transform:uppercase; margin-bottom:1.5rem;">Linimasa Sejarah</p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">Abad ke-19</div>
+            <div class="timeline-text">Oncom dikenal luas di wilayah Priangan, Jawa Barat, sebagai makanan rakyat berbahan ampas tahu dan ampas kacang tanah. Menjadi sumber protein penting bagi masyarakat pedesaan.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">Era Kolonial</div>
+            <div class="timeline-text">Oncom menjadi salah satu makanan pokok masyarakat Sunda, terutama kelas menengah bawah. Harganya murah namun kandungan nutrisinya tinggi berkat proses fermentasi alami.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">Pasca Kemerdekaan</div>
+            <div class="timeline-text">Berkembang sebagai produk industri rumahan di Bandung dan Bogor. Berbagai kreasi masakan berbasis oncom lahir, mulai dari nasi tutug oncom hingga comro.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">Era Modern</div>
+            <div class="timeline-text">Di tengah invasi makanan cepat saji dan K-Food, oncom menghadapi tantangan eksistensi. Namun kini mulai dilirik kembali sebagai bahan pangan lokal berpotensi tinggi.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Cards -->
+      <div class="cards-stack">
+        <div class="info-card">
+          <h3 class="info-card-title">Filosofi Zero Waste Tradisional</h3>
+          <p class="info-card-text">
+            Jauh sebelum istilah "upcycling" populer di barat, masyarakat Sunda telah mempraktikkan
+            prinsip ini. Ampas tahu dan ampas kacang tanah — yang dianggap limbah pabrik —
+            diolah menjadi oncom yang kaya protein, serat, dan mineral. Sebuah kearifan lokal
+            yang jauh melampaui zamannya.
+          </p>
+          <span class="ferment-badge">Traditional Upcycling</span>
+        </div>
+
+        <div class="info-card">
+          <h3 class="info-card-title">Sains di Balik Fermentasi</h3>
+          <p class="info-card-text">
+            Oncom merah menggunakan kapang <em>Neurospora sitophila</em>, sementara oncom hitam
+            menggunakan <em>Rhizopus oligosporus</em>. Kapang ini bekerja memecah protein kompleks
+            menjadi asam amino, meningkatkan bioavailabilitas nutrisi, serta menghasilkan
+            aroma dan cita rasa khas yang tak tergantikan.
+          </p>
+          <span class="ferment-badge">Neurospora sitophila</span>
+          <span class="ferment-badge">Rhizopus oligosporus</span>
+        </div>
+
+        <div class="info-card">
+          <h3 class="info-card-title">Nilai Gizi yang Tersembunyi</h3>
+          <p class="info-card-text">
+            Per 100 gram oncom mengandung ±15g protein, kaya serat pangan, vitamin B kompleks,
+            dan mineral esensial. Fermentasi bahkan meningkatkan kandungan antioksidan dan
+            mengurangi senyawa anti-gizi, menjadikannya superfood lokal yang belum tergali potensinya.
+          </p>
+          <span class="ferment-badge">±15g Protein / 100g</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- transisi -->
+<section id="transisi">
+  <div class="section-inner">
+    <p class="section-eyebrow">Section 02 — Challenge</p>
+    <h2 class="section-title">Oncom di Persimpangan Zaman</h2>
+    <p class="section-body" style="color:rgba(255,255,255,0.6);">
+      Oncom menghadapi paradoks yang menarik: dianggap "makanan kelas bawah"
+      oleh generasi muda, sementara tren K-Food meledak dan membuka peluang besar
+      untuk reimajinasi produk lokal ini.
+    </p>
+
+    <div class="challenge-vs">
+      <div class="challenge-side left">
+        <p class="challenge-label">Challenge</p>
+        <h3 class="challenge-title">Oncom</h3>
+        <ul class="challenge-list">
+          <li>Dianggap "makanan orang tua" dan tidak kekinian</li>
+          <li>Stigma sebagai pangan kelas bawah yang murah</li>
+          <li>Kurang tersedia di gerai modern & kafe kekinian</li>
+          <li>Kalah pamor vs produk impor & fast food</li>
+          <li>Kurangnya edukasi nilai gizi dan budaya oncom</li>
+        </ul>
+      </div>
+
+      <div class="vs-circle">with</div>
+
+      <div class="challenge-side right">
+        <p class="challenge-label">Chance</p>
+        <h3 class="challenge-title">K-Food</h3>
+        <ul class="challenge-list">
+          <li>Kimbap kini menjadi makanan Gen Z terpopuler</li>
+          <li>Tren "fusion food" membuka ruang kreasi baru</li>
+          <li>Kesadaran kesehatan & clean eating meningkat</li>
+          <li>Pasar makanan fermentasi global tumbuh pesat</li>
+          <li>Permintaan makanan praktis & terjangkau tinggi</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="solution-banner" id="solBanner">
+      <div class="solution-icon">💡</div>
+      <div>
+        <div class="solution-text">
+          <strong>Solusi: Kimbap Oncom</strong><br>
+          Bagaimana jika kita tidak melawan tren, tapi memanfaatkannya?
+          Memadukan kepraktisan dan estetika Kimbap Korea dengan kekayaan rasa
+          dan nutrisi Oncom Sunda — lahirlah sebuah inovasi yang merayakan
+          identitas lokal lewat bahasa kuliner global.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- kimcom sec -->
+<section id="inovasi">
+  <div class="section-inner">
+    <p class="section-eyebrow">Section 03 — Inovasi Kuliner</p>
+    <h2 class="section-title">Kimbap Oncom:<br>Fusi Rasa, Fusi Budaya</h2>
+    <p class="section-body">
+      Sebuah terobosan kuliner: oncom yang disangrai dengan bumbu kencur/cikur khas Sunda,
+      dibungkus dalam gulungan kimbap — menciptakan makanan siap saji yang modern,
+      bergizi, dan merayakan warisan budaya lokal.
+    </p>
+
+    <div class="kimbap-layout">
+      <!-- step -->
+      <div>
+        <div class="anatomy-card" id="anatomyCard">
+          <div class="anatomy-header">
+            <h3>Struktur Kimbap Oncom</h3>
+          </div>
+          <div class="anatomy-steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <h4>Persiapan Oncom</h4>
+                <p>Oncom segar dihancurkan halus, kemudian disangrai (tumis kering) dengan bumbu Sunda:
+                  <span class="ingredient-tag">Kencur/Cikur</span>
+                  <span class="ingredient-tag">Bawang merah</span>
+                  <span class="ingredient-tag">Cabai merah</span>
+                  <span class="ingredient-tag">Garam & gula</span>
+                </p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <h4>Nasi Berbumbu</h4>
+                <p>Nasi hangat dicampur ringan dengan
+                  <span class="ingredient-tag">Garam</span>
+                  <span class="ingredient-tag">Wijen sangrai</span>
+                  untuk cita rasa otentik kimbap.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <h4>Lapisan Sayuran</h4>
+                <p>Tambahkan sayuran dan telur:
+                  <span class="ingredient-tag">Timun</span>
+                  <span class="ingredient-tag">Wortel</span>
+                  <span class="ingredient-tag">Telur rawis</span>
+                </p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <h4>Bungkus dengan Nori</h4>
+                <p>Semua bahan diletakkan di atas lembaran <span class="ingredient-tag">Nori</span> yang crispy, kemudian digulung rapat.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">5</div>
+              <div class="step-content">
+                <h4>Kimcom siap di makan</h4>
+                <p>Potong, kemas, sajikan! Tahan 6–8 jam di suhu ruang, ideal sebagai
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+        <div class="benefits-grid" style="margin-top:1.5rem;">
+          <div class="benefit-card">
+            <div class="benefit-title">Praktis</div>
+            <p class="benefit-text">Siap dalam 10 menit, ideal untuk pekerja & mahasiswa yang aktif</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-title">Tinggi Protein</div>
+            <p class="benefit-text">Kombinasi oncom + nasi + sayuran memberikan gizi yang lengkap dan seimbang</p>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-title">Plant-Based</div>
+            <p class="benefit-text">100% nabati, cocok untuk tren vegan dan vegetarian yang terus berkembang</p>
+          </div>
+
+          <div class="target-card" id="targetCard">
+            <h4>🎯 Target Pasar Utama</h4>
+            <p>Mahasiswa dan profesional muda usia 18–30 tahun di perkotaan, yang mencari makanan praktis, terjangkau, dan instagrammable — namun tetap sehat. Kimbap Oncom hadir di persimpangan sempurna antara keinginan mereka dan warisan yang perlu kita jaga bersama.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-quote" id="footerQuote">
+      "Melestarikan budaya bukan berarti membeku dalam waktu
+      melainkan membawa <em>kearifan leluhur</em> melangkah
+      bersama dunia yang terus berubah."
+    </div>
+    <div class="footer-divider"></div>
+    <p class="footer-class">Progul · Kimcom · 2026</p>
+    <p class="footer-names">
+      Cynthia · Mey · Raafa · Nawfal · Shiva · Silky<br>
+      Farhan · Adriel · Velizqia · Bening · Balqis · Vino
+    </p>
+    <p class="footer-copy" style="margin-top:3rem;">© 2026 Kimcom</p>
+  </div>
+</footer>
+
+<script>
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Close nav on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Close modal on outside click
+  document.getElementById('teamModal').addEventListener('click', function(e) {
+    if (e.target === this) this.style.display = 'none';
+  });
+
+  // Intersection Observer for scroll animations
+  const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -40px 0px' };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+
+  // Observe elements
+  const animEls = document.querySelectorAll(
+    '.timeline-item, .info-card, .challenge-side, .solution-banner, ' +
+    '.anatomy-card, .kimbap-visual, .benefit-card, .target-card, .footer-quote'
+  );
+  animEls.forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 0.08 + 's';
+    observer.observe(el);
+  });
+
+  // Stagger timeline items
+  document.querySelectorAll('.timeline-item').forEach((el, i) => {
+    el.style.transitionDelay = i * 0.12 + 's';
+  });
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 60) {
+      nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+  });
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 100;
+      if (window.scrollY >= top) current = sec.getAttribute('id');
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--earth-500)' : '';
+    });
+  });
+</script>
+</body>
+</html>
